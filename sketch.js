@@ -43,6 +43,7 @@ let placeName = "Nashville";
 // Location Services
 let watchingLocation = false;
 let locationFound = false;
+let townName = "Your location";
 let locationWatch;
 
 // Demo Places (L Key)
@@ -492,7 +493,59 @@ function movedLocation(position) {
   let newLatitude = round(position.coords.latitude, 2);
   let newLongitude = round(position.coords.longitude, 2);
 
-  changeLocation(newLatitude, newLongitude, "Your location");
+  // Same Spot: Keep the Town Already Found
+  if (newLatitude === latitude && newLongitude === longitude) {
+    placeName = townName;
+    return;
+  }
+
+  townName = "Your location";
+  changeLocation(newLatitude, newLongitude, townName);
+  getTownName();
+}
+
+// Town Name for Your Location (BigDataCloud's Free Lookup for Browser Locations)
+async function getTownName() {
+  // Remember Which Place This Request Is For
+  let askedLatitude = latitude;
+  let askedLongitude = longitude;
+
+  let url =
+    "https://api.bigdatacloud.net/data/reverse-geocode-client" +
+    "?latitude=" + latitude +
+    "&longitude=" + longitude +
+    "&localityLanguage=en";
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    // Moved While Waiting? Ignore This Old Answer
+    if (askedLatitude !== latitude || askedLongitude !== longitude) {
+      return;
+    }
+
+    // City (or the Nearest Area Outside a City)
+    let town = data.city;
+    if (town === "" || town === undefined) {
+      town = data.locality;
+    }
+
+    if (town === "" || town === undefined) {
+      return;
+    }
+
+    // US: "Nashville, TN" · Everywhere Else: "Tokyo, JP"
+    let region = data.countryCode;
+    if (data.countryCode === "US") {
+      region = data.principalSubdivisionCode.replace("US-", "");
+    }
+
+    townName = town + ", " + region;
+    placeName = townName;
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function locationFailed(error) {
