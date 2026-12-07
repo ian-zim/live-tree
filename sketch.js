@@ -89,6 +89,9 @@ let demoWeather = [
 let demoIndex = -1;
 let flipNight = false;
 
+// Demo Keys: p5 Editor Only (Off on the Website)
+let demoKeys = window.location.origin.endsWith("p5js.org");
+
 // Full Screen + Leave Playing
 let started = false;
 let keepAwake = false;
@@ -340,6 +343,11 @@ function keyPressed() {
   // Christmas Music On/Off (December)
   if ((key === "s" || key === "S") && holidayActive() === true) {
     musicOn = !musicOn;
+  }
+
+  // Website: Music Key Only
+  if (demoKeys === false) {
+    return;
   }
 
   // Next Holiday
@@ -826,7 +834,7 @@ function updateWeather() {
 // Calendar
 function updateCalendar() {
   // Hold Arrow Keys to Move Through the Year
-  if (frameCount % 4 === 0) {
+  if (demoKeys === true && frameCount % 4 === 0) {
     if (keyIsDown(RIGHT_ARROW)) {
       dayOffset++;
     } else if (keyIsDown(LEFT_ARROW)) {
@@ -1525,6 +1533,15 @@ function drawInfo() {
 
     if (adventDay > 0) {
       controls += " · S: Music";
+    }
+
+    // Website: No Demo Keys
+    if (demoKeys === false) {
+      controls = "";
+
+      if (adventDay > 0) {
+        controls = "S: Music";
+      }
     }
 
     if (started === false) {
