@@ -1,0 +1,64 @@
+Holiday music for the advent calendar (each December day plays its own song: Dec 1 = first song, Dec 24 = last)
+
+All 24 recordings are performed by U.S. Army and U.S. Air Force bands. Recordings made
+by U.S. military musicians as part of their duties are works of the U.S. federal
+government, so they are in the public domain. Wikimedia Commons lists each one as
+public domain, not copyrighted, with no attribution required. The songs themselves are
+traditional carols and older pieces (Tchaikovsky, 1892; Leon Jessel, 1897) whose music is
+also in the public domain.
+
+Changes made: downloaded as MP3 from Wikimedia Commons (Commons' own MP3 copy for the
+files uploaded as .ogg) and converted to AAC (.m4a, 96 kbps; Waltz of the Flowers at 80 kbps) to make them smaller.
+
+jingle-bells.m4a - Jingle Bells - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:Jingle_Bells_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+we-wish-you.m4a - We Wish You a Merry Christmas - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:We_Wish_You_a_Merry_Christmas_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+deck-the-halls.m4a - Deck the Halls - U.S. Air Force Concert Band
+  Source: https://commons.wikimedia.org/wiki/File:Deck_the_Halls_%28USAFB_Concert_Band%29.ogg
+good-king-wenceslas.m4a - Good King Wenceslas - U.S. Army Band
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Good_King_Wenceslaus.ogg
+wassailing.m4a - Here We Come A-wassailing - U.S. Army Band
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Here_We_Come_A-wassailing.ogg
+bells-of-speyer.m4a - The Merry Bells of Speyer - U.S. Air Force Band of the Rockies (Stellar Brass)
+  Source: https://commons.wikimedia.org/wiki/File:The_Merry_Bells_of_Speyer_-_Stellar_Brass_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+joy-to-the-world.m4a - Joy to the World - U.S. Army Band Chorus
+  Source: https://commons.wikimedia.org/wiki/File:Joy_To_The_World.ogg
+o-tannenbaum.m4a - O Tannenbaum - U.S. Army Band
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_O_Tannenbaum.ogg
+hark-the-herald.m4a - Hark! The Herald Angels Sing - U.S. Army Band
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Hark%21_The_Herald_Angels_Sing.ogg
+silent-night.m4a - Silent Night - U.S. Air Force Band of the Rockies
+  Source: https://commons.wikimedia.org/wiki/File:Silent_Nights_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+first-noel.m4a - The First Noel - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:The_First_Noel_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+angels-we-have-heard.m4a - Angels We Have Heard on High - U.S. Army Band
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Angels_We_Have_Heard_on_High.ogg
+
+o-come-emmanuel.m4a - O Come, O Come Emmanuel - U.S. Air Force Band of the Pacific Northwest
+  Source: https://commons.wikimedia.org/wiki/File:O_Come,_O_Come_Emmanuel_-_United_States_Air_Force_Band_of_the_Pacific_Northwest.opus
+o-little-town.m4a - O Little Town of Bethlehem - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:O_Little_Town_of_Bethlehem_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+god-rest-ye.m4a - God Rest Ye Merry Gentlemen - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:God_Rest_Ye_Merry_Gentlemen_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+away-in-a-manger.m4a - Away in a Manger - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:Away_in_a_Manger_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+carol-of-the-bells.m4a - Carol of the Bells - U.S. Air Force Band of the Rockies (Concert Band)
+  Source: https://commons.wikimedia.org/wiki/File:Carol_of_the_Bells_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+wooden-soldiers.m4a - Parade of the Wooden Soldiers (Leon Jessel) - U.S. Air Force Band of Mid-America (Concert Band)
+  Source: https://commons.wikimedia.org/wiki/File:Parade_of_the_Wooden_Soldiers_-_Concert_Band_-_United_States_Air_Force_Band_of_Mid-America.mp3
+waltz-of-the-flowers.m4a - Waltz of the Flowers, The Nutcracker (Tchaikovsky) - U.S. Army Band, December 2019
+  Source: https://commons.wikimedia.org/wiki/File:P.I._Tchaikovsky%27s_Waltz_of_the_Flowers_Performed_by_The_U.S._Army_Band,_c._2019.mp3
+bleak-midwinter.m4a - In the Bleak Midwinter - U.S. Air Force Band of the Rockies (Stellar Brass)
+  Source: https://commons.wikimedia.org/wiki/File:In_the_Bleak_Midwinter_-_Stellar_Brass_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+coventry-carol.m4a - Coventry Carol - U.S. Army Band Chorus
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Coventry_Carol.ogg
+lo-how-a-rose.m4a - Lo, How a Rose E'er Blooming - U.S. Army Band Chorus
+  Source: https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Lo_How_a_Rose.ogg
+he-is-born.m4a - He Is Born / Il est ne, le divin Enfant ("Le Divin Enfant") - U.S. Air Force Band of the Rockies (Galaxy Brass)
+  Source: https://commons.wikimedia.org/wiki/File:Le_Divin_Enfant_-_Galaxy_Brass_-_United_States_Air_Force_Band_of_the_Rockies.mp3
+o-holy-night.m4a - O Holy Night (Christmas Eve) - U.S. Air Force Band of Mid-America (Starlifter)
+  Source: https://commons.wikimedia.org/wiki/File:O_Holy_Night_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3
+
+Credit is not required, but it is a nice courtesy: "Holiday recordings by the U.S. Army Band
+and U.S. Air Force Band (public domain), via Wikimedia Commons."
