@@ -417,13 +417,6 @@ function windowResized() {
   fitToWindow();
 }
 
-// Full Screen Possible? (iPhone: Only Videos, So Only From the Home Screen)
-function canGoFullScreen() {
-  let homeScreenApp = navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches === true;
-
-  return document.fullscreenEnabled === true || homeScreenApp === true;
-}
-
 // Keep the Screen Awake
 async function keepScreenOn() {
   if (keepAwake === false || document.visibilityState !== "visible") {
@@ -1549,18 +1542,9 @@ function drawInfo() {
       controls = "Click anywhere to begin in full screen";
     }
 
-    // Phones: Just How to Start
+    // Phones: No Text at the Bottom
     if (touchScreen === true) {
       controls = "";
-
-      if (started === false) {
-        controls = "Tap to begin";
-      }
-
-      // iPhone Can't Go Full Screen: Show the Home Screen Way
-      if (started === false && canGoFullScreen() === false) {
-        controls = "Tap to begin · Full screen: Share → Add to Home Screen";
-      }
     }
 
     // Controls Bar
