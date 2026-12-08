@@ -89,8 +89,8 @@ let demoWeather = [
 let demoIndex = -1;
 let flipNight = false;
 
-// Key Commands: p5 Editor Only (Off on the Website)
-let keyCommands = window.location.origin.endsWith("p5js.org");
+// p5 Editor: Key Commands On · No Full Screen or Keep Awake
+let inEditor = window.location.origin.endsWith("p5js.org");
 
 // Full Screen + Leave Playing
 let started = false;
@@ -320,7 +320,8 @@ function mouseClicked() {
   started = true;
   keepAwake = true;
 
-  if (document.fullscreenEnabled === true) {
+  // p5 Editor Can't Go Full Screen
+  if (document.fullscreenEnabled === true && inEditor === false) {
     fullscreen(true);
   }
 
@@ -341,7 +342,7 @@ function keyPressed() {
   skipIntro();
 
   // Website: No Key Commands
-  if (keyCommands === false) {
+  if (inEditor === false) {
     return;
   }
 
@@ -431,7 +432,7 @@ async function keepScreenOn() {
   }
 
   // p5 Editor Can't Keep the Screen On
-  if (window.location.origin.endsWith("p5js.org") === true) {
+  if (inEditor === true) {
     return;
   }
 
@@ -839,7 +840,7 @@ function updateWeather() {
 // Calendar
 function updateCalendar() {
   // Hold Arrow Keys to Move Through the Year
-  if (keyCommands === true && frameCount % 4 === 0) {
+  if (inEditor === true && frameCount % 4 === 0) {
     if (keyIsDown(RIGHT_ARROW)) {
       dayOffset++;
     } else if (keyIsDown(LEFT_ARROW)) {
@@ -1541,12 +1542,16 @@ function drawInfo() {
     }
 
     // Website: No Key Commands
-    if (keyCommands === false) {
+    if (inEditor === false) {
       controls = "";
     }
 
     if (started === false) {
       controls = "Click anywhere to begin in full screen";
+
+      if (inEditor === true) {
+        controls = "Click anywhere to begin";
+      }
     }
 
     // Phones: Just How to Start
