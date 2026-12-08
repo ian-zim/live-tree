@@ -89,7 +89,7 @@ let demoWeather = [
 let demoIndex = -1;
 let flipNight = false;
 
-// p5 Editor: Key Commands On · No Full Screen or Keep Awake
+// p5 Editor: Key Commands On · No Keep Awake
 let inEditor = window.location.origin.endsWith("p5js.org");
 
 // Full Screen + Leave Playing
@@ -320,8 +320,7 @@ function mouseClicked() {
   started = true;
   keepAwake = true;
 
-  // p5 Editor Can't Go Full Screen
-  if (document.fullscreenEnabled === true && inEditor === false) {
+  if (document.fullscreenEnabled === true) {
     fullscreen(true);
   }
 
@@ -1548,10 +1547,6 @@ function drawInfo() {
 
     if (started === false) {
       controls = "Click anywhere to begin in full screen";
-
-      if (inEditor === true) {
-        controls = "Click anywhere to begin";
-      }
     }
 
     // Phones: Just How to Start
