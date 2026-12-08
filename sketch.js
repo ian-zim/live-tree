@@ -313,11 +313,6 @@ function mousePressed() {
   lastActive = millis();
   musicButtonTapped = false;
 
-  // First Tap Just Starts the Music
-  if (audio === undefined) {
-    return;
-  }
-
   if (musicButtonShowing() === true && clickedMusicButton() === true) {
     musicButtonTapped = true;
   }
@@ -329,13 +324,13 @@ function mouseReleased() {
 }
 
 function mouseClicked() {
-  // Click Starts the Music
+  // Sound Ready (Music Waits for the ♪)
   startAudio();
   skipIntro();
   lastActive = millis();
 
-  // Music Button Already Handled
-  if (musicButtonTapped === true) {
+  // Music Button Already Handled (a First Tap There Still Starts the Show)
+  if (musicButtonTapped === true && started === true) {
     return;
   }
 
@@ -2986,7 +2981,7 @@ let songs = [
 // Music Player
 let audio;
 let musicVolume;
-let musicOn = true;
+let musicOn = false; // Starts Muted (Tap ♪ to Play)
 let songIndex = -1;
 let songEnd = 0;
 let lastVolume = -1;
@@ -3057,7 +3052,7 @@ function holidayActive() {
   return adventDay > 0;
 }
 
-// Music Starts on a Click or Key
+// Sound Starts on a Click or Key
 function startAudio() {
   if (audio === undefined) {
     // iPhone: Play Even With the Ring Switch on Silent
