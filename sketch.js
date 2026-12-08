@@ -249,6 +249,9 @@ function setup() {
 
   // Keep Screen On After Switching Tabs
   document.addEventListener("visibilitychange", keepScreenOn);
+
+  // New Location After Switching Back
+  document.addEventListener("visibilitychange", refreshLocation);
 }
 
 function draw() {
@@ -541,10 +544,22 @@ function startLocation() {
   }
 
   watchingLocation = true;
-  placeName = demoPlaces[placeIndex].name + " (finding you...)";
+  if (locationFound === false) {
+    placeName = demoPlaces[placeIndex].name + " (finding you...)";
+  }
 
   // Updates When the Device Moves (a Spot From the Last 10 Minutes Is Fine)
   locationWatch = navigator.geolocation.watchPosition(movedLocation, locationFailed, { timeout: 10000, maximumAge: 10 * 60 * 1000 });
+}
+
+// Back in the App: Look Again (Phones Pause Location in the Background)
+function refreshLocation() {
+  if (document.visibilityState !== "visible" || navigator.geolocation === undefined) {
+    return;
+  }
+
+  navigator.geolocation.clearWatch(locationWatch);
+  startLocation();
 }
 
 function movedLocation(position) {
@@ -620,7 +635,7 @@ function locationFailed(error) {
   // Blocked: Stop (a Click Asks Again)
   if (error.code === error.PERMISSION_DENIED) {
     watchingLocation = false;
-    placeName = demoPlaces[placeIndex].name + " (location off)";
+    placeName = demoPlaces[placeIndex].name + " (location blocked)";
     return;
   }
 
@@ -2747,12 +2762,23 @@ function picketPositions(spacing) {
   return positions;
 }
 
-// Post Spacing (Closer to Fit 24 Days)
+// Calendar Rows (Phones: Two Rows of 12 So All 24 Days Fit)
+function calendarRows() {
+  if (dayPickets(24, 24).length < 24) {
+    return 2;
+  }
+
+  return 1;
+}
+
+// Post Spacing (Closer to Fit the Days)
 function picketSpacing() {
   let spacing = 30;
 
   if (holidayActive() === true) {
-    while (spacing > 24 && dayPickets(spacing).length < 24) {
+    let needed = 24 / calendarRows();
+
+    while (spacing > 24 && dayPickets(spacing, needed).length < needed) {
       spacing -= 1;
     }
   }
@@ -2760,8 +2786,8 @@ function picketSpacing() {
   return spacing;
 }
 
-// The 24 Posts That Get a Day
-function dayPickets(spacing) {
+// The Posts That Get a Day
+function dayPickets(spacing, count) {
   let open = [];
 
   for (let x of picketPositions(spacing)) {
@@ -2777,16 +2803,16 @@ function dayPickets(spacing) {
     }
   }
 
-  if (open.length <= 24) {
+  if (open.length <= count) {
     return open;
   }
 
-  // 24 Posts Closest to the Middle
+  // Posts Closest to the Middle
   let bestStart = 0;
   let bestOffCenter = width;
 
-  for (let start = 0; start + 23 < open.length; start++) {
-    let center = (open[start] + open[start + 23]) / 2;
+  for (let start = 0; start + count - 1 < open.length; start++) {
+    let center = (open[start] + open[start + count - 1]) / 2;
     let offCenter = abs(center - width / 2);
 
     if (offCenter < bestOffCenter) {
@@ -2795,33 +2821,29 @@ function dayPickets(spacing) {
     }
   }
 
-  return open.slice(bestStart, bestStart + 24);
+  return open.slice(bestStart, bestStart + count);
 }
 
 // Fence Post Calendar
 function drawDayPosts() {
   let fenceTop = height - 105;
   let spacing = picketSpacing();
-  let posts = dayPickets(spacing);
+  let rows = calendarRows();
+  let posts = dayPickets(spacing, 24 / rows);
 
   let tagWidth = 18;
   let tagHeight = 14;
-
-  // Narrow Screens: Days Around Today
-  let firstDay = 1;
-  if (posts.length < 24) {
-    firstDay = constrain(adventDay - floor(posts.length / 2), 1, 25 - posts.length);
-  }
 
   push();
   textAlign(CENTER, CENTER);
   textSize(10);
   noStroke();
 
-  for (let i = 0; i < posts.length; i++) {
-    let door = firstDay + i;
-    let x = posts[i] + 5;
-    let y = fenceTop + 3;
+  // Phones: Second Row Sits Between the Rails
+  for (let i = 0; i < posts.length * rows; i++) {
+    let door = i + 1;
+    let x = posts[i % posts.length] + 5;
+    let y = fenceTop + 3 + floor(i / posts.length) * 21;
 
     // Today's Post Glows
     if (door === adventDay) {
