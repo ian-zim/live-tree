@@ -99,6 +99,7 @@ let lastActive = 0;
 let touchScreen = false;
 let credit;
 let controlsShowing = false;
+let musicButtonTapped = false;
 
 // Welcome Screen
 let introStart = -1;
@@ -304,20 +305,36 @@ function draw() {
   }
 }
 
-function mouseClicked() {
-  let firstTap = audio === undefined;
+// Music Button Reacts the Moment a Finger Touches It
+function mousePressed() {
+  lastActive = millis();
+  musicButtonTapped = false;
 
-  // Click Starts the Music
-  startAudio();
-  skipIntro();
-
-  // Music Button (a First Tap There Just Starts the Music)
-  if (musicButtonShowing() === true && firstTap === false && clickedMusicButton() === true) {
-    lastActive = millis();
+  // First Tap Just Starts the Music
+  if (audio === undefined) {
     return;
   }
 
+  if (musicButtonShowing() === true && clickedMusicButton() === true) {
+    musicButtonTapped = true;
+  }
+}
+
+// Phones Allow Sound When the Finger Lifts
+function mouseReleased() {
+  startAudio();
+}
+
+function mouseClicked() {
+  // Click Starts the Music
+  startAudio();
+  skipIntro();
   lastActive = millis();
+
+  // Music Button Already Handled
+  if (musicButtonTapped === true) {
+    return;
+  }
 
   // Start: Full Screen + Location
   started = true;
@@ -486,6 +503,13 @@ function drawMusicButton() {
   textSize(size * 0.57);
   text("♪", x, y);
 
+  // Music Off: Slash Through the Note
+  if (musicOn === false) {
+    stroke(255);
+    strokeWeight(size * 0.06);
+    line(x - size * 0.28, y + size * 0.28, x + size * 0.28, y - size * 0.28);
+  }
+
   pop();
 }
 
@@ -494,7 +518,13 @@ function clickedMusicButton() {
   let x = width - 10 - size / 2;
   let y = 10 + size / 2;
 
-  if (adventDay > 0 && dist(mouseX, mouseY, x, y) < size / 2 + 4) {
+  // Fingers Get Extra Room Around the Button
+  let extra = 4;
+  if (touchScreen === true) {
+    extra = 16;
+  }
+
+  if (adventDay > 0 && dist(mouseX, mouseY, x, y) < size / 2 + extra) {
     musicOn = !musicOn;
     return true;
   }
