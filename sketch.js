@@ -312,7 +312,7 @@ function mouseClicked() {
   skipIntro();
 
   // Music Button (a First Tap There Just Starts the Music)
-  if (uiVisible() === true && firstTap === false && clickedMusicButton() === true) {
+  if (musicButtonShowing() === true && firstTap === false && clickedMusicButton() === true) {
     lastActive = millis();
     return;
   }
@@ -447,32 +447,54 @@ function uiVisible() {
   return millis() - lastActive < 3000;
 }
 
+// Music Button Size (Bigger on Phones for Fingers)
+function musicButtonSize() {
+  if (touchScreen === true) {
+    return 48;
+  }
+
+  return 28;
+}
+
+// Music Button Shows With the Controls (Always on Phones, No Mouse to Bring It Back)
+function musicButtonShowing() {
+  return uiVisible() === true || touchScreen === true;
+}
+
 // Music Button
 function drawMusicButton() {
   if (adventDay === 0) {
     return;
   }
 
+  let size = musicButtonSize();
+  let x = width - 10 - size / 2;
+  let y = 10 + size / 2;
+
   push();
   noStroke();
   textAlign(CENTER, CENTER);
 
   fill(0, 130);
-  circle(width - 24, 24, 28);
+  circle(x, y, size);
 
   if (musicOn === true) {
     fill(255);
   } else {
     fill(255, 90);
   }
-  textSize(16);
-  text("♪", width - 24, 24);
+  textSize(size * 0.57);
+  text("♪", x, y);
 
   pop();
 }
 
 function clickedMusicButton() {
-  if (adventDay > 0 && dist(mouseX, mouseY, width - 24, 24) < 14) {
+  let size = musicButtonSize();
+  let x = width - 10 - size / 2;
+  let y = 10 + size / 2;
+
+  if (adventDay > 0 && dist(mouseX, mouseY, x, y) < size / 2 + 4) {
     musicOn = !musicOn;
     return true;
   }
@@ -1571,7 +1593,9 @@ function drawInfo() {
       textAlign(CENTER, CENTER);
       text(controls, width / 2, height - 12);
     }
+  }
 
+  if (musicButtonShowing() === true) {
     drawMusicButton();
   }
 
