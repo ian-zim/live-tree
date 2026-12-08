@@ -305,12 +305,14 @@ function draw() {
 }
 
 function mouseClicked() {
+  let firstTap = audio === undefined;
+
   // Click Starts the Music
   startAudio();
   skipIntro();
 
-  // Music Button
-  if (uiVisible() === true && clickedMusicButton() === true) {
+  // Music Button (a First Tap There Just Starts the Music)
+  if (uiVisible() === true && firstTap === false && clickedMusicButton() === true) {
     lastActive = millis();
     return;
   }
@@ -1009,13 +1011,23 @@ function drawScene() {
   drawLightning();
 }
 
+// Try a Font Up to 3 Times (Slow Phones Sometimes Miss the First)
+async function loadFontTries(url) {
+  for (let tries = 1; tries <= 3; tries++) {
+    try {
+      return await loadFont(url);
+    } catch (error) {
+      console.log("Font try " + tries + " did not load:", error);
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
+
+  return undefined;
+}
+
 // Load the Title Fonts
 async function loadFonts() {
-  try {
-    scriptFont = await loadFont(scriptFontURL);
-  } catch (error) {
-    console.log("Script font did not load, using the system font:", error);
-  }
+  scriptFont = await loadFontTries(scriptFontURL);
 
   // Load Today's Holiday Font
   let todayTheme = themeFor(new Date());
@@ -1093,11 +1105,7 @@ async function loadThemeFont(theme) {
 
   let url = "https://cdn.jsdelivr.net/npm/@fontsource/" + theme.font + "@5.3.0/files/" + theme.font + "-latin-" + theme.weight + "-normal.woff";
 
-  try {
-    theme.loaded = await loadFont(url);
-  } catch (error) {
-    console.log(theme.name + " font did not load, using the script font:", error);
-  }
+  theme.loaded = await loadFontTries(url);
 }
 
 // Holiday Style (null = Normal Day)
@@ -2971,6 +2979,11 @@ function holidayActive() {
 // Music Starts on a Click or Key
 function startAudio() {
   if (audio === undefined) {
+    // iPhone: Play Even With the Ring Switch on Silent
+    if (navigator.audioSession !== undefined) {
+      navigator.audioSession.type = "playback";
+    }
+
     audio = new AudioContext();
     musicVolume = audio.createGain();
     musicVolume.gain.value = 0;

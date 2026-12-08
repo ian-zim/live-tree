@@ -21,12 +21,20 @@
 
     <title>Live Tree</title>
     <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+
+    <!-- Title Font Starts Downloading Right Away -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/sacramento@5.3.0/files/sacramento-latin-400-normal.woff" as="fetch" crossorigin>
     <style>
       html, body { margin: 0; padding: 0; overflow: hidden; background: black; }
       canvas { display: block; }
     </style>
   </head>
   <body>
-    <script src="sketch.js"></script>
+    <!-- Always Load the Newest Sketch (Not a Copy Saved on the Phone) -->
+    <script>
+      let sketchFile = document.createElement("script");
+      sketchFile.src = "sketch.js?v=" + Date.now();
+      document.body.appendChild(sketchFile);
+    </script>
   </body>
 </html>
