@@ -98,6 +98,7 @@ let keepAwake = false;
 let lastActive = 0;
 let touchScreen = false;
 let credit;
+let controlsShowing = false;
 
 // Welcome Screen
 let introStart = -1;
@@ -172,7 +173,7 @@ function setup() {
   // Weather API Credit (Required)
   credit = createA("https://open-meteo.com/", "Weather data by Open-Meteo.com", "_blank");
   credit.style("position", "fixed");
-  credit.style("right", "8px");
+  credit.style("right", "6px");
   credit.style("font", "11px -apple-system, system-ui, sans-serif");
   credit.style("color", "white");
 
@@ -279,10 +280,10 @@ function draw() {
   drawAdventDoor();
   drawInfo();
 
-  // Weather Credit Position
-  let lift = 24;
-  if (adventDay > 0) {
-    lift = 56;
+  // Weather Credit: Bottom-Right Corner (Above the Controls Bar When It Shows)
+  let lift = 0;
+  if (controlsShowing === true) {
+    lift = 24;
   }
   credit.style("bottom", round(lift * windowWidth / width) + 4 + "px");
 
@@ -1526,6 +1527,8 @@ function drawInfo() {
   textFont("system-ui");
 
   // Controls + Music Button
+  controlsShowing = false;
+
   if (uiVisible() === true) {
     let controls = "Arrows: Date · H: Holiday · W: Weather · N: Night · L: Place · T: Today";
 
@@ -1549,6 +1552,7 @@ function drawInfo() {
 
     // Controls Bar
     if (controls !== "") {
+      controlsShowing = true;
       noStroke();
       fill(28, 28, 32, 205);
       rect(0, height - 24, width, 24);
