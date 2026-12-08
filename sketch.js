@@ -430,6 +430,11 @@ async function keepScreenOn() {
     return;
   }
 
+  // p5 Editor Can't Keep the Screen On
+  if (window.location.origin.endsWith("p5js.org") === true) {
+    return;
+  }
+
   try {
     await navigator.wakeLock.request("screen");
   } catch (error) {
