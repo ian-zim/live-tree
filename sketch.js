@@ -481,6 +481,11 @@ function musicButtonShowing() {
   return uiVisible() === true || touchScreen === true;
 }
 
+// Sound Actually Playing (Not Before the First Tap)
+function musicPlaying() {
+  return musicOn === true && audio !== undefined && audio.state === "running";
+}
+
 // Music Button
 function drawMusicButton() {
   if (adventDay === 0) {
@@ -498,7 +503,7 @@ function drawMusicButton() {
   fill(0, 130);
   circle(x, y, size);
 
-  if (musicOn === true) {
+  if (musicPlaying() === true) {
     fill(255);
   } else {
     fill(255, 90);
@@ -506,8 +511,8 @@ function drawMusicButton() {
   textSize(size * 0.57);
   text("♪", x, y);
 
-  // Music Off: Slash Through the Note
-  if (musicOn === false) {
+  // Muted: Slash Through the Note
+  if (musicPlaying() === false) {
     stroke(255);
     strokeWeight(size * 0.06);
     line(x - size * 0.28, y + size * 0.28, x + size * 0.28, y - size * 0.28);
